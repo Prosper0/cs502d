@@ -17,6 +17,14 @@ function HighScoreState:enter(params)
 end
 
 function HighScoreState:update(dt)
+    -- touch input
+    local touches = love.touch.wasPressed()
+    if touches then
+        for i, touch in ipairs(touches) do
+            love.keyboard.keysPressed['escape'] = true
+        end
+    end
+
     -- return to the start screen if we press escape
     if love.keyboard.wasPressed('escape') then
         gSounds['wall-hit']:play()

@@ -20,6 +20,14 @@ function GameOverState:enter(params)
 end
 
 function GameOverState:update(dt)
+    -- touch input
+    local touches = love.touch.wasPressed()
+    if touches then
+        for i, touch in ipairs(touches) do
+            love.keyboard.keysPressed['enter'] = true
+        end
+    end
+
     if love.keyboard.wasPressed('enter') or love.keyboard.wasPressed('return') then
         -- see if score is higher than any in the high scores table
         local highScore = false

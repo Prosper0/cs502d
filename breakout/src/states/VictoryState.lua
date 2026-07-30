@@ -25,6 +25,14 @@ function VictoryState:enter(params)
 end
 
 function VictoryState:update(dt)
+    -- touch input
+    local touches = love.touch.wasPressed()
+    if touches then
+        for i, touch in ipairs(touches) do
+            love.keyboard.keysPressed['enter'] = true
+        end
+    end
+
     self.paddle:update(dt)
 
     -- have the ball track the player

@@ -39,7 +39,7 @@ function PlayState:enter(params)
 
     -- give ball random starting velocity
     self.balls[1].dx = math.random(-200, 200)
-    self.balls[1].dy = math.random(-50, -60)
+    self.balls[1].dy = math.random(-60, -50)
 end
 
 function PlayState:update(dt)
@@ -267,13 +267,13 @@ function PlayState:update(dt)
                 newBall.x = self.paddle.x + self.paddle.width / 2 - 2
                 newBall.y = self.paddle.y - 8
                 newBall.dx = math.random(-200, 200)
-                newBall.dy = math.random(-50, -60)
+                newBall.dy = math.random(-60, -50)
                 table.insert(self.balls, newBall)
                 newBall = Ball(math.random(7))
                 newBall.x = self.paddle.x + self.paddle.width / 2 - 2
                 newBall.y = self.paddle.y - 8
                 newBall.dx = math.random(-200, 200)
-                newBall.dy = math.random(-50, -60)
+                newBall.dy = math.random(-60, -50)
                 table.insert(self.balls, newBall)
             elseif powerup.skin == 10 then
                 -- key powerup, unlock all locked bricks in play

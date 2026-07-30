@@ -29,6 +29,30 @@ function EnterHighScoreState:enter(params)
 end
 
 function EnterHighScoreState:update(dt)
+    -- touch input
+    local touches = love.touch.wasPressed()
+    if touches then
+        for i, touch in ipairs(touches) do
+            if touch.y > VIRTUAL_HEIGHT - 30 then
+                love.keyboard.keysPressed['enter'] = true
+            elseif touch.y < VIRTUAL_HEIGHT / 2 - 20 then
+                love.keyboard.keysPressed['up'] = true
+            elseif touch.y > VIRTUAL_HEIGHT / 2 + 20 and touch.y < VIRTUAL_HEIGHT - 30 then
+                love.keyboard.keysPressed['down'] = true
+            end
+
+            if touch.y > VIRTUAL_HEIGHT / 2 - 20 and touch.y < VIRTUAL_HEIGHT / 2 + 20 then
+                if touch.x < VIRTUAL_WIDTH / 2 - 17 then
+                    highlightedChar = 1
+                elseif touch.x > VIRTUAL_WIDTH / 2 + 6 then
+                    highlightedChar = 3
+                else
+                    highlightedChar = 2
+                end
+            end
+        end
+    end
+
     if love.keyboard.wasPressed('enter') or love.keyboard.wasPressed('return') then
         -- update scores table
         local name = string.char(chars[1]) .. string.char(chars[2]) .. string.char(chars[3])

@@ -33,6 +33,16 @@ function ServeState:enter(params)
 end
 
 function ServeState:update(dt)
+    -- touch input
+    local touches = love.touch.wasPressed()
+    if touches then
+        for i, touch in ipairs(touches) do
+            if touch.y < VIRTUAL_HEIGHT / 2 + 50 then
+                love.keyboard.keysPressed['enter'] = true
+            end
+        end
+    end
+
     -- have the ball track the player
     self.paddle:update(dt)
     self.ball.x = self.paddle.x + (self.paddle.width / 2) - 4

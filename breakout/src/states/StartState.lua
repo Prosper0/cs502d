@@ -25,6 +25,20 @@ function StartState:enter(params)
 end
 
 function StartState:update(dt)
+    -- touch input
+    local touches = love.touch.wasPressed()
+    if touches then
+        for i, touch in ipairs(touches) do
+            if touch.y > VIRTUAL_HEIGHT / 2 + 50 and touch.y < VIRTUAL_HEIGHT / 2 + 80 then
+                highlighted = 1
+                love.keyboard.keysPressed['enter'] = true
+            elseif touch.y > VIRTUAL_HEIGHT / 2 + 80 and touch.y < VIRTUAL_HEIGHT / 2 + 110 then
+                highlighted = 2
+                love.keyboard.keysPressed['enter'] = true
+            end
+        end
+    end
+
     -- toggle highlighted option if we press an arrow key up or down
     if love.keyboard.wasPressed('up') or love.keyboard.wasPressed('down') then
         highlighted = highlighted == 1 and 2 or 1

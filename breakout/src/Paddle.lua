@@ -43,10 +43,27 @@ function Paddle:init(skin)
 end
 
 function Paddle:update(dt)
+    -- touch input
+    local touchingLeft = false
+    local touchingRight = false
+
+    local touches = love.touch.getTouches()
+    for i, id in ipairs(touches) do
+        local x, y = love.touch.getPosition(id)
+        local tx, ty = push.toGame(x, y)
+        if tx then
+            if tx < VIRTUAL_WIDTH / 2 then
+                touchingLeft = true
+            else
+                touchingRight = true
+            end
+        end
+    end
+
     -- keyboard input
-    if love.keyboard.isDown('left') then
+    if love.keyboard.isDown('left') or touchingLeft then
         self.dx = -PADDLE_SPEED
-    elseif love.keyboard.isDown('right') then
+    elseif love.keyboard.isDown('right') or touchingRight then
         self.dx = PADDLE_SPEED
     else
         self.dx = 0

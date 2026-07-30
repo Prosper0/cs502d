@@ -25,6 +25,20 @@ function PaddleSelectState:init()
 end
 
 function PaddleSelectState:update(dt)
+    -- touch input
+    local touches = love.touch.wasPressed()
+    if touches then
+        for i, touch in ipairs(touches) do
+            if touch.x < VIRTUAL_WIDTH / 3 then
+                love.keyboard.keysPressed['left'] = true
+            elseif touch.x > VIRTUAL_WIDTH - VIRTUAL_WIDTH / 3 then
+                love.keyboard.keysPressed['right'] = true
+            else
+                love.keyboard.keysPressed['enter'] = true
+            end
+        end
+    end
+
     if love.keyboard.wasPressed('left') then
         if self.currentPaddle == 1 then
             gSounds['no-select']:play()

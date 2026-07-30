@@ -135,6 +135,7 @@ function love.load()
     -- frame, to get around the fact that LÖVE's default callback won't let us
     -- test for input from within other functions
     love.keyboard.keysPressed = {}
+    love.touch.touchesPressed = {}
 end
 
 --[[
@@ -161,6 +162,7 @@ function love.update(dt)
 
     -- reset keys pressed
     love.keyboard.keysPressed = {}
+    love.touch.touchesPressed = {}
 end
 
 --[[
@@ -185,6 +187,17 @@ function love.keyboard.wasPressed(key)
     else
         return false
     end
+end
+
+function love.touchpressed(id, x, y, dx, dy, pressure)
+    local tx, ty = push.toGame(x, y)
+    if tx and ty then
+        table.insert(love.touch.touchesPressed, {x = tx, y = ty, id = id})
+    end
+end
+
+function love.touch.wasPressed()
+    return #love.touch.touchesPressed > 0 and love.touch.touchesPressed or nil
 end
 
 --[[
