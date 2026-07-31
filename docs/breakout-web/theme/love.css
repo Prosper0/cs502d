@@ -15,6 +15,7 @@ body {
     padding: none;
     background-color: rgb( 154, 205, 237 );
     color: rgb( 28, 78, 104 );
+    overflow: hidden;
 }
 
 footer {
@@ -51,8 +52,4 @@ a:hover {
     width: 100vw;
     height: 100vh;
     object-fit: contain;
-}
-
-body {
-    overflow: hidden;
 }
