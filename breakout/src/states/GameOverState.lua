@@ -28,7 +28,7 @@ function GameOverState:update(dt)
         end
     end
 
-    if love.keyboard.wasPressed('enter') or love.keyboard.wasPressed('return') then
+    if love.keyboard.wasPressed('enter') or love.keyboard.wasPressed('return') or love.touch.wasPressed() then
         -- see if score is higher than any in the high scores table
         local highScore = false
 

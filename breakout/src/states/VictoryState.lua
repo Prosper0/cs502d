@@ -40,7 +40,7 @@ function VictoryState:update(dt)
     self.ball.y = self.paddle.y - 8
 
     -- go to play screen if the player presses Enter
-    if love.keyboard.wasPressed('enter') or love.keyboard.wasPressed('return') then
+    if love.keyboard.wasPressed('enter') or love.keyboard.wasPressed('return') or love.touch.wasPressed() then
         gStateMachine:change('serve', {
             level = self.level + 1,
             bricks = LevelMaker.createMap(self.level + 1),

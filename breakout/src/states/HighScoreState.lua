@@ -26,7 +26,7 @@ function HighScoreState:update(dt)
     end
 
     -- return to the start screen if we press escape
-    if love.keyboard.wasPressed('escape') then
+    if love.keyboard.wasPressed('escape') or love.touch.wasPressed() then
         gSounds['wall-hit']:play()
 
         gStateMachine:change('start', {

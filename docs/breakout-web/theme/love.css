@@ -46,4 +46,13 @@ a:hover {
     display: block;
     border: 0px none;
     visibility: hidden;
+    max-width: 100vw;
+    max-height: 100vh;
+    width: 100vw;
+    height: 100vh;
+    object-fit: contain;
+}
+
+body {
+    overflow: hidden;
 }

@@ -56,7 +56,7 @@ function PaddleSelectState:update(dt)
     end
 
     -- select paddle and move on to the serve state, passing in the selection
-    if love.keyboard.wasPressed('return') or love.keyboard.wasPressed('enter') then
+    if love.keyboard.wasPressed('return') or love.keyboard.wasPressed('enter') or love.touch.wasPressed() then
         gSounds['confirm']:play()
 
         gStateMachine:change('serve', {

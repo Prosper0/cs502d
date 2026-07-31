@@ -48,7 +48,7 @@ function ServeState:update(dt)
     self.ball.x = self.paddle.x + (self.paddle.width / 2) - 4
     self.ball.y = self.paddle.y - 8
 
-    if love.keyboard.wasPressed('enter') or love.keyboard.wasPressed('return') then
+    if love.keyboard.wasPressed('enter') or love.keyboard.wasPressed('return') or love.touch.wasPressed() then
         -- pass in all important state info to the PlayState
         gStateMachine:change('play', {
             paddle = self.paddle,
